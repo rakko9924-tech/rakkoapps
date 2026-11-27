@@ -33,6 +33,7 @@ export const apps = [
   { folder: "flash-shinkei",   name: "フラッシュ神経衰弱",       id: "6800191287", cat: "online",  game: true,  featured: false, desc: "順番なしで同時にめくる、リアルタイム神経衰弱のオンライン対戦。", kw: "神経衰弱 トランプ 記憶 対戦 オンライン ランキング" },
   { folder: "menjin",          name: "麺神アリーナ",             id: "6801415984", cat: "online",  game: true,  featured: false, desc: "狙って離すと麺が突き出す、3D物理のオンライン対戦。箸は動かない。", kw: "麺 ラーメン 3D 物理 対戦 オンライン ガチャ ランキング" },
   { folder: "tamen-shogi",     name: "多面将棋",                 id: "6804466843", cat: "online",  game: true,  featured: false, desc: "最大4局を同時に打てるオンライン将棋。待ち時間なく指し続けられる。", kw: "将棋 shogi 多面指し オンライン 対局 レート 棋譜" },
+  { folder: "koikoi",          name: "花札こいこい｜今日の一局とランク戦", id: "6836919918", cat: "online", game: true, featured: false, desc: "花札の「こいこい」を、3段階のCPU・オンライン対戦（合言葉で友だちとも）・同じ配りで点差を比べるランク戦で打てる。毎日1回の「今日の一局」と、打ちながら覚える入門つき。", kw: "花札 こいこい はなふだ コイコイ hanafuda koikoi カードゲーム ボードゲーム 和風 オンライン 対戦 CPU ランク戦 段位 今日の一局 猪鹿蝶 五光 赤短 青短 初心者 二人" },
 
   // ---- アクション ----
   { folder: "pika-tensei",     name: "ピカピカ転生",             id: "6793157994", cat: "action",  game: true,  featured: false, desc: "指でこする物理演算のおそうじ×転生ゲーム。", kw: "掃除 そうじ こすり ASMR 転生" },
