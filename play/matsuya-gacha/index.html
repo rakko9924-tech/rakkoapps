@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>松屋・松のや ご飯ガチャ｜今日のメニューをランダムで決める</title>
+<meta name="description" content="松屋・松のやのメニューから今日のご飯をランダムで決める食券ガチャ。お店・予算・ジャンルで絞り込み、苦手なメニューの除外、直近と被らない設定つき。インストール不要・無料。">
+<meta name="theme-color" content="#c8202b">
+<link rel="canonical" href="https://rakkoapps.com/play/matsuya-gacha/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="らっこアプリ">
+<meta property="og:title" content="松屋・松のや ご飯ガチャ｜今日のメニューをランダムで決める">
+<meta property="og:description" content="ボタンひとつで松屋・松のやのメニューから今日のご飯が決まる食券ガチャ。予算とジャンルで絞り込めます。">
+<meta property="og:url" content="https://rakkoapps.com/play/matsuya-gacha/">
+<meta property="og:image" content="https://rakkoapps.com/play/matsuya-gacha/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rakkoapps.com/play/matsuya-gacha/og.png">
+<meta name="apple-mobile-web-app-title" content="ご飯ガチャ">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"松屋・松のや ご飯ガチャ","url":"https://rakkoapps.com/play/matsuya-gacha/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","browserRequirements":"JavaScript が有効なブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"松屋・松のやのメニューから、予算とジャンルに合わせて今日のご飯をランダムで決める食券ガチャ。","publisher":{"@type":"Organization","name":"らっこアプリ","url":"https://rakkoapps.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful but tidy
+   IDEA the ticket vending machine (食券機) at a gyudon counter
+   PICTURE red machine with a dot-matrix display; a printed meal ticket drops from its slot
+   COLOUR white ground, machine red, tare-brown ink, yolk-yellow button and ticket
+   TYPE Dela Gothic One + Zen Kaku Gothic New, DotGothic16 on the display
+   LAYOUT red band with title, display+button, store switch; ticket left, controls right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100c);--ink:light-dark(#2a1608,#f7ede4);--mut:light-dark(#7a5a46,#bfa592);--red:light-dark(#c8202b,#a01a23);--redk:light-dark(#9c141d,#6c0f16);--acc:light-dark(#c8202b,#ff7a6e);--yolk:#ffc21a;--line:light-dark(#ecdfd5,#3a2a20);--panel:light-dark(#fbf6f2,#211812);--tya:#ffd84a;--tno:#ffba8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dg{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px;max-width:34rem;margin:auto">松屋・松のやのメニューから今日のご飯をランダムで決める食券ガチャです。JavaScript を有効にして開いてください。</p></noscript>
+
+<style>
+.top{background:var(--red);color:#fff;padding-bottom:22px}
+.top h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:8px 0 0;max-width:40em;color:rgba(255,255,255,.88)}
+.mach{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:22px;background:var(--redk);padding:14px;border-radius:18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -4px 0 rgba(0,0,0,.25)}
+.disp{background:#140a05;border-radius:10px;min-height:132px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:inset 0 0 0 2px #000,inset 0 8px 20px rgba(0,0,0,.7)}
+.dl{font-family:"DotGothic16",monospace;color:var(--yolk);font-size:clamp(20px,3vw,30px);line-height:1.35;text-shadow:0 0 10px rgba(255,194,26,.45);text-wrap:balance;line-break:strict}
+.disp.spin .dl{opacity:.8}
+.ds{font-family:"DotGothic16",monospace;font-size:14px;color:#d4952c}
+.go{width:132px;height:132px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffe792,var(--yolk) 55%,#e39c00);color:#3a1d05;font-size:20px;line-height:1.25;box-shadow:0 7px 0 #a86c00,0 12px 18px rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s}
+.go:active,.go.press{transform:translateY(5px);box-shadow:0 2px 0 #a86c00,0 4px 8px rgba(0,0,0,.3)}
+.go:disabled{cursor:progress}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.seg button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.65);background:transparent;color:#fff;font-weight:700}
+.seg button[aria-pressed=true]{background:#fff;color:#c8202b;border-color:#fff}
+@media(max-width:600px){.mach{grid-template-columns:1fr}.go{width:100%;height:64px;border-radius:999px}.go br{display:none}.disp{min-height:116px}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <h1 class="dg">今日の松屋・松のや</h1>
+    <p class="sub">迷ったら食券機におまかせ。ボタンを押すと、条件に合うメニューから1つ選んで食券が出てきます。</p>
+    <div class="mach">
+      <div class="disp" id="disp" aria-live="polite"><span class="dl" id="dl">ボタンを押してね</span><span class="ds" id="ds">候補 --品</span></div>
+      <button class="go dg" id="go">食券を<br>買う</button>
+    </div>
+    <div class="seg" role="group" aria-label="お店を選ぶ" id="seg">
+      <button data-st="both" aria-pressed="true">どっちも</button><button data-st="ya" aria-pressed="false">松屋</button><button data-st="noya" aria-pressed="false">松のや</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.main{padding-top:0}
+.grid{display:grid;gap:8px}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}}
+.slot{height:14px;margin:0 8px;background:#140a05;border-radius:0 0 12px 12px}
+.tray{overflow:hidden;padding:0 14px 22px}
+.ticket{position:relative;background:var(--tya);color:#2a1608;padding:20px 22px;border-radius:0 0 8px 8px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 16px 26px -18px rgba(0,0,0,.55)}
+.ticket.noya{background:var(--tno)}
+.ticket.anim{animation:drop .6s cubic-bezier(.2,.8,.25,1.08)}
+@keyframes drop{from{transform:translateY(-108%)}to{transform:none}}
+.th{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stamp{font-size:15px;border:2px solid #c8202b;color:#c8202b;padding:1px 9px;border-radius:4px;transform:rotate(-4deg)}
+.tst{font-weight:700;font-size:15px}
+.tcat{margin:18px 0 4px;font-size:14px;font-weight:700;color:#6b4a33}
+.tn{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.25;text-wrap:balance;line-break:strict}
+.tf{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:16px}
+.tx{font-size:13px;font-weight:700;color:#c8202b}
+.tp{font-size:clamp(38px,6vw,54px);line-height:1;white-space:nowrap}
+.stub{position:relative;display:flex;justify-content:space-between;gap:12px;margin:18px -22px -20px;padding:12px 22px 14px;border-top:2px dashed rgba(42,22,8,.35);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.stub::before,.stub::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.stub::before{left:-11px}.stub::after{right:-11px}
+.tacts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 14px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:700}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.hint{font-size:14px;color:var(--mut)}
+</style>
+<main class="band main">
+  <div class="wrap grid">
+    <div>
+      <div class="slot"></div>
+      <div class="tray">
+        <article class="ticket ya" id="tk">
+          <div class="th"><span class="stamp dg">食券</span><span class="tst" id="tst">松屋</span></div>
+          <p class="tcat" id="tcat">牛めし</p>
+          <h2 class="tn dg" id="tn">牛めし</h2>
+          <div class="tf"><span class="tx" id="tx"></span><span class="tp dg" id="tp">¥480</span></div>
+          <div class="stub"><span id="tno">おためし</span><span id="tdt"></span></div>
+        </article>
+      </div>
+      <div class="tacts">
+        <button class="btn pri" id="again">もう一回</button>
+        <button class="btn" id="copy">テキストをコピー</button>
+        <span class="hint" id="hint" aria-live="polite"></span>
+      </div>
+    </div>
+
+<style>
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:24px;display:grid;gap:22px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lab{margin:0;font-weight:700}
+.ctl output{font-size:20px;white-space:nowrap}
+#bud{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:4px 0 0;--f:100%}
+#bud::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc) 0 var(--f),var(--line) var(--f))}
+#bud::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc) 0 var(--f),var(--line) var(--f))}
+#bud::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--yolk);border:3px solid var(--acc)}
+#bud::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--yolk);border:3px solid var(--acc)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.cgl{font-size:13px;font-weight:700;color:var(--mut);width:4em}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.chip small{font-size:13px;opacity:.7}
+.chip[aria-pressed=false]{background:transparent;color:var(--mut);border-color:var(--line);text-decoration:line-through}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:var(--red);margin:0}
+.link{min-height:44px;background:none;border:0;padding:0;color:var(--acc);font-size:14px;font-weight:700;text-decoration:underline}
+.hist{list-style:none;margin:6px 0 0;padding:0}
+.hist li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.hist time{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tag{font-size:13px;font-weight:700;padding:0 6px;border-radius:4px;background:var(--tya);color:#2a1608;white-space:nowrap}
+.tag.noya{background:var(--tno)}
+.pr{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.hist .empty{display:block;color:var(--mut)}
+</style>
+    <section class="ctl" aria-label="条件">
+      <div>
+        <div class="row"><label class="lab" for="bud">予算</label><output class="dg" id="budv" for="bud">上限なし</output></div>
+        <input type="range" id="bud" min="500" max="2000" step="50" value="2000">
+        <div class="ticks"><span>¥500</span><span>¥1,000</span><span>¥1,500</span><span>上限なし</span></div>
+      </div>
+      <div>
+        <p class="lab">ジャンル（タップで外す）</p>
+        <div id="chips"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="avoid" checked> 直近5回に出たメニューは避ける</label>
+      <div>
+        <div class="row"><p class="lab">最近の食券</p><button class="link" id="clr">履歴を消す</button></div>
+        <ol class="hist" id="hist"></ol>
+      </div>
+    </section>
+  </div>
+</main>
+
+<style>
+.menu{background:var(--panel);border-top:1px solid var(--line)}
+.menu h2{margin:0;font-size:clamp(28px,4vw,36px);line-height:1.1}
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin:8px 0 12px}
+.mhead p{margin:0;color:var(--mut)}
+.cols{display:grid;gap:8px 48px}
+@media(min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols h3{margin:22px 0 0;font-size:24px;display:flex;align-items:baseline;gap:10px}
+.cols h3 span{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;color:var(--mut);font-weight:700}
+.cols h4{margin:18px 0 4px;font-size:14px;color:var(--mut)}
+.cols ul{list-style:none;margin:0;padding:0}
+.it{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-align:left;min-height:44px;padding:10px 0;background:none;border:0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.it[aria-pressed=false]{color:var(--mut)}
+.it[aria-pressed=false] .nm{text-decoration:line-through}
+.it em{font-style:normal;font-size:13px;color:var(--acc);margin-left:6px;white-space:nowrap}
+.note{margin:28px 0 0;font-size:14px;color:var(--mut);max-width:60em}
+.note a{color:var(--acc)}
+</style>
+<section class="band menu">
+  <div class="wrap">
+    <h2 class="dg">メニュー一覧</h2>
+    <div class="mhead"><p>苦手なものはタップで除外。除外したメニューはガチャに出てきません。</p><button class="link" id="rst">除外をすべて戻す</button></div>
+    <div class="cols" id="list"></div>
+    <p class="note">価格は2026年12月時点で公式サイトに載っている価格です（牛めし・丼は並盛）。店舗や時間帯で価格が違ったり、販売が終わっていたりする場合があります。このアプリは非公式です。最新情報は公式メニューで確認してください：<a href="https://www.matsuyafoods.co.jp/matsuya/menu/" target="_blank" rel="noopener">松屋</a> / <a href="https://www.matsuyafoods.co.jp/matsunoya/menu/" target="_blank" rel="noopener">松のや</a></p>
+    <p class="note">設定と履歴はこの端末のブラウザの中だけに保存され、外部には送信しません。<a href="https://rakkoapps.com/">らっこアプリ</a>のほかのアプリも見てみてね。</p>
+  </div>
+</section>
+
+<script>
+{
+const D=[
+['ya','gyu','牛めし',480],['ya','gyu','鬼おろしポン酢牛めし',580],['ya','gyu','キムチ牛めし',580],['ya','gyu','チーズ牛めし',680],['ya','gyu','ネギたっぷり旨辛ネギたま牛めし',680],['ya','gyu','うまトマチーズ牛めし',710],
+['ya','curry','創業ビーフカレー',680],['ya','curry','チーズ創業ビーフカレー',880],['ya','curry','創業ビーフカレギュウ',950],['ya','curry','ハンバーグ創業ビーフカレー',950],['ya','curry','創業ビーフロースかつカレー',1070,'一部店舗'],
+['ya','don','松屋の牛焼肉丼',630],['ya','don','豚ロースネギ塩丼',630],['ya','don','牛ビビン丼',690],['ya','don','キムカル丼',690],['ya','don','牛カットステーキ丼',1280],
+['ya','tei','たっぷり牛皿定食',790],['ya','tei','豚ロース焼肉定食',790],['ya','tei','“炙り”焼鮭定食',800],['ya','tei','ブラウンソースハンバーグ定食',830],['ya','tei','生姜焼き定食',850],['ya','tei','たっぷり鬼おろしポン酢牛皿定食',890],['ya','tei','牛焼肉定食',890],['ya','tei','カルビ焼肉定食',890],['ya','tei','うまトマハンバーグ定食',890],['ya','tei','オニオングラタンチーズハンバーグ定食',980],['ya','tei','ごろチキチリソース定食',990],['ya','tei','特盛牛皿定食',990],['ya','tei','たっぷりネギたま牛皿定食',990],['ya','tei','特盛鬼おろしポン酢牛皿定食',1090],['ya','tei','特盛ネギたま牛皿定食',1190],
+['noya','katsu','ロースかつ定食',690],['noya','katsu','鬼おろしポン酢ロースかつ定食',790],['noya','katsu','味噌ロースかつ定食',790],['noya','katsu','本格唐揚げ定食（5個）',890],['noya','katsu','アジフライ（2枚）定食',930],['noya','katsu','鬼おろしポン酢本格唐揚げ定食（5個）',930],['noya','katsu','“国産ゆめの大地”ロースかつ定食',990],['noya','katsu','カキフライ（5個）定食',1030],['noya','katsu','ダブルロースかつ定食',1050],['noya','katsu','豚バラ野菜豆腐キムチチゲロースかつ定食',1090],['noya','katsu','“国産ゆめの大地”鬼おろしポン酢ロースかつ定食',1090],['noya','katsu','“国産ゆめの大地”味噌ロースかつ定食',1090],['noya','katsu','ダブル鬼おろしポン酢ロースかつ定食',1150],['noya','katsu','ダブル味噌ロースかつ定食',1150],['noya','katsu','本格唐揚げ定食（8個）',1160],['noya','katsu','鬼おろしポン酢本格唐揚げ定食（8個）',1190],['noya','katsu','“国産ゆめの大地”超厚切りリブロースかつ定食',1290],['noya','katsu','たっぷりカキフライ（7個）定食',1290],['noya','katsu','“国産ゆめの大地”鬼おろしポン酢超厚切りリブロースかつ定食',1390],['noya','katsu','“国産ゆめの大地”味噌超厚切りリブロースかつ定食',1390],['noya','katsu','極厚“レア”ヒレかつ定食',1390],['noya','katsu','豚バラ野菜豆腐キムチチゲ“国産ゆめの大地”ロースかつ定食',1390],['noya','katsu','豚バラ野菜豆腐キムチチゲ“国産ゆめの大地”超厚切りリブロースかつ定食',1690],
+['noya','mori','ロースかつ＆海老フライ（1尾）定食',970],['noya','mori','ロースかつ＆本格唐揚げ定食',990],['noya','mori','ロースかつ＆カキフライ（2個）定食',1030],['noya','mori','ロースかつ＆アジフライ（1枚）定食',1030],['noya','mori','海鮮盛合せ定食（カキ2個・アジ1枚・海老1尾）',1030],['noya','mori','ロースかつ＆海老フライ（2尾）定食',1250],['noya','mori','“国産ゆめの大地”ロースかつ＆海老フライ（1尾）定食',1270],['noya','mori','豚バラ野菜豆腐キムチチゲ海鮮3種盛り定食',1290],['noya','mori','“国産ゆめの大地”ロースかつ＆唐揚げ定食',1290],['noya','mori','“国産ゆめの大地”ロースかつ＆カキフライ（2個）定食',1330],['noya','mori','“国産ゆめの大地”ロースかつ＆アジフライ（1枚）定食',1330],['noya','mori','“国産ゆめの大地”ロースかつ＆海老フライ（2尾）定食',1550],['noya','mori','“国産ゆめの大地”超厚切りリブロースかつ＆海老フライ（1尾）定食',1570],['noya','mori','ロースかつ＆極厚“レア”ヒレかつ定食',1590],['noya','mori','“国産ゆめの大地”超厚切りリブロースかつ＆唐揚げ定食',1590],['noya','mori','“国産ゆめの大地”超厚切りリブロースかつ＆カキフライ（2個）定食',1630],['noya','mori','“国産ゆめの大地”超厚切りリブロースかつ＆アジフライ（1枚）定食',1630],['noya','mori','“国産ゆめの大地”超厚切りリブロースかつ＆海老フライ（2尾）定食',1850],
+['noya','kdon','ロースかつ丼',690],['noya','kdon','味噌ロースかつ丼',690],['noya','kdon','カキフライとじ丼',930],['noya','kdon','“国産ゆめの大地”かけかつ丼',990,'終了予定']
+];
+const CAT={gyu:'牛めし',curry:'カレー',don:'丼',tei:'定食',katsu:'定食',mori:'盛合せ定食',kdon:'丼'};
+const CS={ya:['gyu','curry','don','tei'],noya:['katsu','mori','kdon']};
+const SN={ya:'松屋',noya:'松のや'};
+const M=D.map(([s,c,n,p,x])=>({s,c,n,p,x:x||'',id:s+':'+n}));
+const byId=id=>M.find(m=>m.id===id);
+const K='mtsGacha1';
+let S={st:'both',max:2000,off:[],ex:[],avoid:true,hist:[],no:0};
+try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v&&typeof v==='object')S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen=p=>'¥'+p.toLocaleString('ja-JP');
+const p2=n=>String(n).padStart(2,'0');
+const fmt=t=>{const d=new Date(t);return d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
+const hm=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
+const RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+const stores=()=>S.st==='both'?['ya','noya']:[S.st];
+const base=()=>M.filter(m=>stores().includes(m.s)&&!S.off.includes(m.s+m.c)&&!S.ex.includes(m.id)&&(S.max>=2000||m.p<=S.max));
+const pool=()=>{const b=base();if(!S.avoid)return b;const rec=S.hist.slice(0,5).map(h=>h.id);const f=b.filter(m=>!rec.includes(m.id));return f.length?f:b};
+const dl=$('dl'),ds=$('ds'),go=$('go'),tk=$('tk'),bud=$('bud');
+let cur=null,busy=false;
+
+const status=()=>{
+  const n=pool().length;
+  ds.textContent=n?'候補 '+n+'品'+(S.max<2000?' / 〜'+yen(S.max):''):'候補 0品';
+  if(!busy&&!n)dl.textContent='条件に合うメニューがありません';
+  else if(!busy&&dl.textContent==='条件に合うメニューがありません')dl.textContent='ボタンを押してね';
+};
+
+const showTicket=(m,h,anim)=>{
+  cur=m;
+  tk.className='ticket '+m.s;
+  $('tst').textContent=SN[m.s];
+  $('tcat').textContent=SN[m.s]+'の'+CAT[m.c];
+  $('tn').textContent=m.n;
+  $('tx').textContent=m.x;
+  $('tp').textContent=yen(m.p);
+  $('tno').textContent=h?'No.'+String(h.no).padStart(4,'0'):'おためし表示';
+  $('tdt').textContent=h?fmt(h.t):'ボタンで本番の1枚を';
+  if(anim){tk.classList.remove('anim');void tk.offsetWidth;tk.classList.add('anim')}
+};
+
+const renderSeg=()=>{for(const b of $('seg').children)b.setAttribute('aria-pressed',String(b.dataset.st===S.st))};
+
+const renderChips=()=>{
+  $('chips').innerHTML=stores().map(s=>'<div class="cg"><span class="cgl">'+SN[s]+'</span>'+CS[s].map(c=>{
+    const k=s+c,n=M.filter(m=>m.s===s&&m.c===c&&!S.ex.includes(m.id)).length;
+    return '<button class="chip" data-k="'+k+'" aria-pressed="'+!S.off.includes(k)+'">'+CAT[c]+'<small>'+n+'</small></button>';
+  }).join('')+'</div>').join('');
+};
+
+const renderList=()=>{
+  $('list').innerHTML=['ya','noya'].map(s=>{
+    const all=M.filter(m=>m.s===s),exn=all.filter(m=>S.ex.includes(m.id)).length;
+    return '<div><h3 class="dg">'+SN[s]+'<span>'+all.length+'品'+(exn?'・除外 '+exn:'')+'</span></h3>'+CS[s].map(c=>'<h4>'+CAT[c]+'</h4><ul>'+all.filter(m=>m.c===c).map(m=>
+      '<li><button class="it" data-id="'+esc(m.id)+'" aria-pressed="'+!S.ex.includes(m.id)+'"><span class="nm">'+esc(m.n)+(m.x?'<em>'+esc(m.x)+'</em>':'')+'</span><span class="pr">'+yen(m.p)+'</span></button></li>'
+    ).join('')+'</ul>').join('')+'</div>';
+  }).join('');
+};
+
+const renderHist=()=>{
+  const rows=S.hist.slice(0,8).map(h=>({h,m:byId(h.id)})).filter(r=>r.m);
+  $('hist').innerHTML=rows.length?rows.map(({h,m})=>'<li><time>'+hm(h.t)+'</time><span class="tag '+m.s+'">'+SN[m.s]+'</span><span>'+esc(m.n)+'</span><span class="pr">'+yen(m.p)+'</span></li>').join(''):'<li class="empty">まだありません。ボタンを押してみよう。</li>';
+};
+
+const setBud=()=>{
+  bud.value=S.max;
+  bud.style.setProperty('--f',((S.max-500)/1500*100)+'%');
+  $('budv').textContent=S.max>=2000?'上限なし':'〜'+yen(S.max);
+};
+
+const all=()=>{renderSeg();renderChips();renderList();renderHist();setBud();$('avoid').checked=S.avoid;status()};
+
+const roll=()=>{
+  if(busy)return;
+  const p=pool();
+  if(!p.length){status();return}
+  const pick=p[Math.floor(Math.random()*p.length)];
+  const fin=()=>{
+    S.no=(S.no||0)+1;
+    const h={id:pick.id,t:Date.now(),no:S.no};
+    S.hist.unshift(h);S.hist=S.hist.slice(0,30);save();
+    dl.textContent=SN[pick.s]+'｜'+pick.n;
+    $('disp').classList.remove('spin');
+    showTicket(pick,h,true);renderHist();
+    busy=false;go.disabled=false;status();$('hint').textContent='';
+  };
+  if(RM.matches){fin();return}
+  busy=true;go.disabled=true;$('disp').classList.add('spin');
+  let i=0;
+  const tick=()=>{dl.textContent=p[Math.floor(Math.random()*p.length)].n;i++;if(i<16)setTimeout(tick,30+i*i);else fin()};
+  tick();
+};
+
+go.addEventListener('click',roll);
+$('again').addEventListener('click',()=>{go.classList.add('press');setTimeout(()=>go.classList.remove('press'),120);roll()});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.st=b.dataset.st;save();renderSeg();renderChips();status()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;S.off=S.off.includes(k)?S.off.filter(x=>x!==k):S.off.concat(k);save();renderChips();status()});
+bud.addEventListener('input',()=>{S.max=+bud.value;setBud();status()});
+bud.addEventListener('change',save);
+$('avoid').addEventListener('change',e=>{S.avoid=e.target.checked;save();status()});
+$('clr').addEventListener('click',()=>{S.hist=[];save();renderHist();status()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const id=b.dataset.id;S.ex=S.ex.includes(id)?S.ex.filter(x=>x!==id):S.ex.concat(id);save();renderList();renderChips();status()});
+$('rst').addEventListener('click',()=>{S.ex=[];save();renderList();renderChips();status()});
+$('copy').addEventListener('click',async()=>{
+  if(!cur)return;
+  const t='今日のご飯は'+SN[cur.s]+'の「'+cur.n+'」（'+yen(cur.p)+'）に決定！';
+  try{await navigator.clipboard.writeText(t);$('hint').textContent='コピーしました'}catch(e){$('hint').textContent='コピーできませんでした'}
+});
+
+all();
+const last=S.hist[0]&&byId(S.hist[0].id);
+if(last)showTicket(last,S.hist[0],false);
+else{const p=pool();showTicket(p.length?p[Math.floor(Math.random()*p.length)]:M[0],null,false)}
+}
+</script>
+</body>
+</html>

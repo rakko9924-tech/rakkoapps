@@ -96,4 +96,5 @@ export const apps = [
   { folder: "split-browser",   name: "ナラベル｜分割ブラウザ",   id: "6806876394", cat: "utility", game: false, featured: false, desc: "最大4画面を同時にひらける分割ブラウザ。仕切りをドラッグして大きさ自在。", kw: "分割ブラウザ 画面分割 2画面 マルチウィンドウ 見比べ ながら見 ブラウザ" },
   { folder: "PokerEquityCalc", name: "Poker Equity Calc",        id: "6781158293", cat: "utility", game: false, featured: false, desc: "NLHの勝率（エクイティ）を計算するツール。", kw: "equity 勝率 poker calc 計算" },
   { folder: "bj-count",        name: "カウンティング練習帳",     play: "/play/bj-count/", cat: "utility", game: false, featured: false, desc: "ブラックジャックのカウンティングを、数える・賭ける・打つ・実戦まで練習する問題集。", kw: "ブラックジャック カウンティング カードカウンティング 練習 トレーナー ハイロー Hi-Lo トゥルーカウント ケリー基準 破産リスク 基本戦略 BJ" },
+  { folder: "matsuya-gacha",   name: "松屋・松のや ご飯ガチャ",  play: "/play/matsuya-gacha/", cat: "utility", game: false, featured: false, desc: "松屋・松のやのメニューから、予算とジャンルに合わせて今日のご飯をランダムで決める食券ガチャ。", kw: "松屋 松のや ランダム ルーレット ガチャ 牛めし 牛丼 とんかつ 定食 カレー メニュー 決める ご飯 昼ごはん 晩ごはん 迷う" },
 ];
